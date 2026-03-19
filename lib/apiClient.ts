@@ -3,6 +3,8 @@ import type { ApiQuestion, FilterState, TrendingFilters, TrendingQuestion, VoteR
 export type FetchQuestionsParams = Partial<FilterState> & {
   skip?: number;
   take?: number;
+  voterId?: string;
+  seed?: number;
 };
 
 export async function fetchQuestions(
@@ -15,6 +17,8 @@ export async function fetchQuestions(
   if (params.type && params.type !== "latest") sp.set("type", params.type);
   if (params.skip !== undefined) sp.set("skip", String(params.skip));
   if (params.take !== undefined) sp.set("take", String(params.take));
+  if (params.voterId) sp.set("voterId", params.voterId);
+  if (params.seed) sp.set("seed", String(params.seed));
 
   const res = await fetch(`/api/questions?${sp}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch questions");
@@ -37,12 +41,13 @@ export async function fetchTrending(
 
 export async function postVote(
   questionId: number,
-  optionId: number
+  optionId: number,
+  voterId?: string
 ): Promise<VoteResponse> {
   const res = await fetch("/api/vote", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ questionId, optionId }),
+    body: JSON.stringify({ questionId, optionId, voterId }),
   });
   if (!res.ok) throw new Error("Failed to record vote");
   return res.json();

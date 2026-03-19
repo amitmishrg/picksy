@@ -38,8 +38,14 @@ model Vote {
   optionId   Int
   question   Question @relation(fields: [questionId], references: [id])
   questionId Int
+  // Anonymous voter identity — UUID stored in browser localStorage.
+  // Nullable so existing rows without an id don't violate the constraint.
+  // PostgreSQL treats each NULL as distinct, so old rows coexist safely.
+  voterId    String?
   createdAt  DateTime @default(now())
 
+  @@unique([questionId, voterId])   // prevents one voter voting twice on same question
+  @@index([voterId])
   @@index([questionId])
   @@index([optionId])
   @@index([createdAt])

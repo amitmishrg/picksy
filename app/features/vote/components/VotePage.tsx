@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { ApiQuestion, FilterState } from '@/app/types';
-import { useFilter, useVoteSession } from '../context';
+import { useFilter } from '../context';
 import { useQuestionsInfinite, useVote } from '../hooks';
 import { VoteCard } from './VoteCard';
 import { FilterBar } from './FilterBar';
@@ -108,7 +109,7 @@ function VoteSession({
   isFetchingNextPage,
   fetchNextPage,
 }: VoteSessionProps) {
-  const { markVoted, hasVoted, resetSession } = useVoteSession();
+  const router = useRouter();
   const vote = useVote(filters);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -124,10 +125,8 @@ function VoteSession({
 
   const handleVote = (optionId: number) => {
     if (voted || !currentQuestion) return;
-    if (hasVoted(currentQuestion.id)) return;
     setSelectedOptionId(optionId);
     setVoted(true);
-    markVoted(currentQuestion.id);
     // Optimistic update fires immediately via onMutate in useVote
     vote.mutate({ questionId: currentQuestion.id, optionId });
   };
@@ -163,18 +162,6 @@ function VoteSession({
     }, 350);
   };
 
-  const handleRestart = () => {
-    setIsExiting(true);
-    resetSession();
-    setTimeout(() => {
-      setCurrentIndex(0);
-      setVoted(false);
-      setSelectedOptionId(null);
-      setIsFinished(false);
-      setIsExiting(false);
-    }, 350);
-  };
-
   // ── All done ────────────────────────────────────────────────────────────
   if (isFinished) {
     return (
@@ -188,14 +175,15 @@ function VoteSession({
         <h2 className="text-white text-3xl font-black text-center">
           You&apos;re all caught up!
         </h2>
-        <p className="text-white/40 text-center text-sm">
-          You&apos;ve answered all {currentIndex + 1} questions.
+        <p className="text-white/40 text-center text-sm max-w-xs">
+          You&apos;ve answered all available questions. New ones appear
+          regularly — check back soon!
         </p>
         <button
-          onClick={handleRestart}
-          className="mt-2 px-8 py-4 rounded-2xl bg-white text-gray-950 font-bold text-base shadow-xl hover:bg-white/90 active:scale-95 transition-all duration-200"
+          onClick={() => router.push('/trending')}
+          className="mt-2 px-8 py-4 rounded-2xl bg-linear-to-r from-orange-500 to-pink-500 text-white font-bold text-base shadow-xl hover:opacity-90 active:scale-95 transition-all duration-200"
         >
-          Start over ↺
+          See what&apos;s trending →
         </button>
       </div>
     );
@@ -253,25 +241,30 @@ function VoteSession({
 
 // ── Question header ───────────────────────────────────────────────────────────
 
-const CATEGORY_META: Record<string, { emoji: string; from: string; to: string }> = {
-  fun:       { emoji: '🎮', from: 'from-violet-500/25', to: 'to-purple-500/5'  },
-  food:      { emoji: '🍔', from: 'from-orange-500/25', to: 'to-amber-500/5'   },
-  movies:    { emoji: '🎬', from: 'from-red-500/25',    to: 'to-rose-500/5'    },
-  sports:    { emoji: '🏏', from: 'from-green-500/25',  to: 'to-emerald-500/5' },
-  travel:    { emoji: '✈️',  from: 'from-teal-500/25',   to: 'to-cyan-500/5'    },
-  tech:      { emoji: '📱', from: 'from-blue-500/25',   to: 'to-sky-500/5'     },
-  lifestyle: { emoji: '💼', from: 'from-pink-500/25',   to: 'to-rose-500/5'    },
+const CATEGORY_META: Record<
+  string,
+  { emoji: string; from: string; to: string }
+> = {
+  fun: { emoji: '🎮', from: 'from-violet-500/25', to: 'to-purple-500/5' },
+  food: { emoji: '🍔', from: 'from-orange-500/25', to: 'to-amber-500/5' },
+  movies: { emoji: '🎬', from: 'from-red-500/25', to: 'to-rose-500/5' },
+  sports: { emoji: '🏏', from: 'from-green-500/25', to: 'to-emerald-500/5' },
+  travel: { emoji: '✈️', from: 'from-teal-500/25', to: 'to-cyan-500/5' },
+  tech: { emoji: '📱', from: 'from-blue-500/25', to: 'to-sky-500/5' },
+  lifestyle: { emoji: '💼', from: 'from-pink-500/25', to: 'to-rose-500/5' },
 };
 
 const LOCATION_EMOJI: Record<string, string> = {
-  global:    '🌍',
-  india:     '🇮🇳',
+  global: '🌍',
+  india: '🇮🇳',
   bangalore: '🏙️',
 };
 
 function QuestionHeader({ question }: { question: ApiQuestion }) {
   const meta = CATEGORY_META[question.category] ?? {
-    emoji: '❓', from: 'from-white/8', to: 'to-transparent',
+    emoji: '❓',
+    from: 'from-white/8',
+    to: 'to-transparent',
   };
   const locEmoji = LOCATION_EMOJI[question.location] ?? '📍';
 
@@ -304,11 +297,7 @@ function QuestionHeader({ question }: { question: ApiQuestion }) {
 // ── Layout helpers ────────────────────────────────────────────────────────────
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="h-full flex flex-col overflow-hidden">
-      {children}
-    </div>
-  );
+  return <div className="h-full flex flex-col overflow-hidden">{children}</div>;
 }
 
 function CenteredContent({ children }: { children: React.ReactNode }) {
