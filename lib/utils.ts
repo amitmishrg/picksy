@@ -52,14 +52,23 @@ export function getVoteStats(question: QuestionWithCounts): VoteStats {
 }
 
 /**
- * Trending score: weights recent activity heavily.
- * recentVotes = votes cast in the last 6 hours (aggregated in DB via groupBy).
+ * Hacker-News-style trending score with time decay.
+ *
+ * score = activity / (ageHours + 2)^gravity
+ *
+ * - recentVotes (6 h window) are weighted 3× — burst activity rockets a question up
+ * - Math.log10(totalVotes+1) adds a soft popularity floor so brand-new questions
+ *   with zero history don't outrank established ones on a single vote
+ * - gravity 1.8 means a question that was hot 12 h ago has already fallen by ~90 %
  */
 export function getTrendingScore(
   totalVotes: number,
-  recentVotes: number
+  recentVotes: number,
+  createdAt: Date
 ): number {
-  return recentVotes * 2 + totalVotes;
+  const ageHours = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60);
+  const activity = recentVotes * 3 + Math.log10(totalVotes + 1);
+  return activity / Math.pow(ageHours + 2, 1.8);
 }
 
 export type TimeFilter = "today" | "week" | "all";

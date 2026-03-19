@@ -20,7 +20,7 @@ export type FilterState = {
   category: string | null;
   location: string | null;
   time: "today" | "week" | "all";
-  type: "latest" | "trending" | "close" | "dominant";
+  type: "latest" | "close" | "dominant";
 };
 
 export type VoteResponse = {
@@ -28,4 +28,18 @@ export type VoteResponse = {
   questionId: number;
   totalVotes: number;
   options: ApiOption[];
+};
+
+export type TrendingQuestion = ApiQuestion & {
+  trendingScore: number;
+  recentVotes: number;
+  rank: number;
+};
+
+export type TrendingWindow = "1h" | "6h" | "24h" | "7d";
+
+export type TrendingFilters = {
+  window: TrendingWindow;
+  category: string | null;
+  location: string | null;
 };

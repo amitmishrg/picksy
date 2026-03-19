@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useFilter } from '@/app/context';
+import { useFilter } from '../context';
 import type { FilterState } from '@/app/types';
 
 const CATEGORIES = [
@@ -43,7 +43,6 @@ export function FilterBar() {
     setShowLocationMenu(false);
   };
 
-  const isTrending = filters.type === 'trending';
   const activeDateLabel =
     DATE_OPTIONS.find((d) => d.id === filters.time)?.label ?? 'All time';
   const activeLocationLabel =
@@ -56,28 +55,8 @@ export function FilterBar() {
 
   return (
     <div className="relative z-40 bg-gray-950 border-b border-white/6 flex items-center h-[52px]">
-      {/* ─── LEFT: scrollable — Trending + categories + more ─── */}
+      {/* ─── LEFT: scrollable — categories + more ─── */}
       <div className="flex-1 flex items-center gap-2 pl-4 overflow-x-auto no-scrollbar min-w-0 h-full">
-        {/* Trending */}
-        <button
-          type="button"
-          onClick={() => {
-            patch({ type: isTrending ? 'latest' : 'trending' });
-            closeDropdowns();
-          }}
-          className={[
-            'shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border whitespace-nowrap',
-            isTrending
-              ? 'bg-orange-500/20 text-orange-400 border-orange-500/30'
-              : 'bg-white/8 text-white/60 border-white/10 hover:bg-white/12',
-          ].join(' ')}
-        >
-          <span>🔥</span>
-          <span>Trending</span>
-        </button>
-
-        <div className="shrink-0 w-px h-4 bg-white/12 mx-0.5" />
-
         {/* Category pills */}
         {visibleCategories.map((cat) => (
           <button
@@ -113,9 +92,7 @@ export function FilterBar() {
           ].join(' ')}
         >
           {expanded ? (
-            <>
-              Less <span className="text-[10px]">✕</span>
-            </>
+            <>Less <span className="text-[10px]">✕</span></>
           ) : (
             <>+{hiddenCount} more</>
           )}

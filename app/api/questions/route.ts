@@ -3,7 +3,6 @@ import { prisma } from "../../../lib/db";
 import {
   formatQuestion,
   getTimeFilter,
-  getTrendingScore,
   getVoteStats,
   questionInclude,
   type QuestionWithCounts,
@@ -11,8 +10,6 @@ import {
 } from "../../../lib/utils";
 
 export const dynamic = "force-dynamic";
-
-const SIX_HOURS_AGO = () => new Date(Date.now() - 6 * 60 * 60 * 1000);
 
 export async function GET(request: NextRequest) {
   try {
@@ -40,23 +37,7 @@ export async function GET(request: NextRequest) {
 
     let sorted: QuestionWithCounts[];
 
-    if (type === "trending") {
-      // Aggregate recent votes in DB — no Vote rows transferred to Node.js
-      const recentCounts = await prisma.vote.groupBy({
-        by: ["questionId"],
-        where: { createdAt: { gte: SIX_HOURS_AGO() } },
-        _count: { id: true },
-      });
-      const recentMap = new Map(
-        recentCounts.map((r) => [r.questionId, r._count.id])
-      );
-
-      sorted = [...questions].sort(
-        (a, b) =>
-          getTrendingScore(b._count.votes, recentMap.get(b.id) ?? 0) -
-          getTrendingScore(a._count.votes, recentMap.get(a.id) ?? 0)
-      );
-    } else if (type === "close") {
+    if (type === "close") {
       sorted = questions.filter((q) => {
         const stats = getVoteStats(q);
         if (stats.totalVotes === 0 || stats.options.length < 2) return false;

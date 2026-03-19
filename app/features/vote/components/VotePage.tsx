@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import type { ApiQuestion, FilterState } from '@/app/types';
-import { useFilter, useVoteSession } from '@/app/context';
-import { useQuestionsInfinite, useVote } from '@/lib/hooks';
+import { useFilter, useVoteSession } from '../context';
+import { useQuestionsInfinite, useVote } from '../hooks';
 import { VoteCard } from './VoteCard';
 import { FilterBar } from './FilterBar';
 
@@ -210,11 +210,7 @@ function VoteSession({
       ].join(' ')}
       style={{ transformOrigin: 'center' }}
     >
-      <div className="relative z-30 flex items-center justify-center px-6 pt-2 pb-2 animate-page-in">
-        <h2 className="text-white text-2xl sm:text-3xl font-black text-center leading-tight tracking-tight ">
-          {currentQuestion.text}
-        </h2>
-      </div>
+      <QuestionHeader question={currentQuestion} />
 
       <VoteCard
         key={currentQuestion.id}
@@ -255,11 +251,61 @@ function VoteSession({
   );
 }
 
+// ── Question header ───────────────────────────────────────────────────────────
+
+const CATEGORY_META: Record<string, { emoji: string; from: string; to: string }> = {
+  fun:       { emoji: '🎮', from: 'from-violet-500/25', to: 'to-purple-500/5'  },
+  food:      { emoji: '🍔', from: 'from-orange-500/25', to: 'to-amber-500/5'   },
+  movies:    { emoji: '🎬', from: 'from-red-500/25',    to: 'to-rose-500/5'    },
+  sports:    { emoji: '🏏', from: 'from-green-500/25',  to: 'to-emerald-500/5' },
+  travel:    { emoji: '✈️',  from: 'from-teal-500/25',   to: 'to-cyan-500/5'    },
+  tech:      { emoji: '📱', from: 'from-blue-500/25',   to: 'to-sky-500/5'     },
+  lifestyle: { emoji: '💼', from: 'from-pink-500/25',   to: 'to-rose-500/5'    },
+};
+
+const LOCATION_EMOJI: Record<string, string> = {
+  global:    '🌍',
+  india:     '🇮🇳',
+  bangalore: '🏙️',
+};
+
+function QuestionHeader({ question }: { question: ApiQuestion }) {
+  const meta = CATEGORY_META[question.category] ?? {
+    emoji: '❓', from: 'from-white/8', to: 'to-transparent',
+  };
+  const locEmoji = LOCATION_EMOJI[question.location] ?? '📍';
+
+  return (
+    <div className="relative z-30 shrink-0 px-5 pt-3 pb-3 overflow-hidden animate-page-in">
+      {/* Per-category colour wash — fades downward into the cards */}
+      <div
+        className={`pointer-events-none absolute inset-0 bg-linear-to-b ${meta.from} ${meta.to}`}
+      />
+
+      {/* Category + location row */}
+      <div className="relative flex items-center justify-center gap-2 mb-2">
+        <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/8 border border-white/10 text-white/65 text-[11px] font-semibold capitalize tracking-wide">
+          {meta.emoji} {question.category}
+        </span>
+        <span className="text-white/20 text-[10px]">·</span>
+        <span className="text-white/35 text-[11px] font-medium capitalize">
+          {locEmoji} {question.location}
+        </span>
+      </div>
+
+      {/* Question text */}
+      <h2 className="relative text-white text-xl sm:text-2xl font-black text-center leading-snug tracking-tight max-w-sm mx-auto">
+        {question.text}
+      </h2>
+    </div>
+  );
+}
+
 // ── Layout helpers ────────────────────────────────────────────────────────────
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-gray-950">
+    <div className="h-full flex flex-col overflow-hidden">
       {children}
     </div>
   );
