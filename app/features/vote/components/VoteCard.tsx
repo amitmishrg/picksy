@@ -13,6 +13,7 @@ interface VoteCardProps {
   onNext: () => void;
   isLastQuestion: boolean;
   isLoadingNext?: boolean;
+  nextLabel?: string;
 }
 
 const SWIPE_THRESHOLD = 55;
@@ -25,6 +26,7 @@ export function VoteCard({
   onNext,
   isLastQuestion,
   isLoadingNext = false,
+  nextLabel,
 }: VoteCardProps) {
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -61,7 +63,7 @@ export function VoteCard({
       <OptionCard option={question.options[1]} side="right" voted={voted} isSelected={selectedOptionId === question.options[1].optionId} onVote={onVote} />
 
       {voted && selectedOption && (
-        <ResultOverlay selectedOption={selectedOption} options={question.options} onNext={onNext} isLastQuestion={isLastQuestion} isLoadingNext={isLoadingNext} />
+        <ResultOverlay selectedOption={selectedOption} options={question.options} onNext={onNext} isLastQuestion={isLastQuestion} isLoadingNext={isLoadingNext} nextLabel={nextLabel} />
       )}
     </div>
   );

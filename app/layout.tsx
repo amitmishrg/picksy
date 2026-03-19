@@ -31,10 +31,16 @@ export default function RootLayout({
     >
       <body className="h-full flex flex-col bg-gray-950">
         <Providers>
+          {/*
+            Outer shell: full-viewport, dark bg visible on either side on large screens.
+            Inner shell: centered column, max 600px, with subtle side borders on sm+.
+          */}
           <div className="flex flex-col flex-1 overflow-hidden">
             <AppHeader />
-            <main className="flex-1 overflow-hidden">
-              {children}
+            <main className="flex-1 overflow-hidden flex justify-center">
+              <div className="w-full max-w-[600px] flex flex-col overflow-hidden sm:border-x sm:border-white/6">
+                {children}
+              </div>
             </main>
           </div>
         </Providers>

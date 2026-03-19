@@ -9,12 +9,15 @@ const TABS = [
     label: 'Vote',
     activeClass:
       'bg-linear-to-r from-violet-500 to-indigo-500 text-white shadow-[0_2px_12px_rgba(139,92,246,0.45)]',
+    isActive: (pathname: string) =>
+      pathname === '/' || pathname.startsWith('/q/'),
   },
   {
     href: '/trending',
     label: 'Trending',
     activeClass:
       'bg-linear-to-r from-orange-500 to-pink-500 text-white shadow-[0_2px_12px_rgba(249,115,22,0.45)]',
+    isActive: (pathname: string) => pathname.startsWith('/trending'),
   },
 ];
 
@@ -70,8 +73,8 @@ export function AppHeader() {
 
       {/* Pill tab switcher */}
       <nav className="flex items-center bg-white/6 rounded-full p-[3px]">
-        {TABS.map(({ href, label, activeClass }) => {
-          const active = pathname === href;
+        {TABS.map(({ href, label, activeClass, isActive }) => {
+          const active = isActive(pathname);
           return (
             <Link
               key={href}

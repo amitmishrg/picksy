@@ -9,6 +9,8 @@ interface ResultOverlayProps {
   onNext: () => void;
   isLastQuestion: boolean;
   isLoadingNext?: boolean;
+  /** Override the button label — defaults to "Next question →" or "All done 🎉" */
+  nextLabel?: string;
 }
 
 export function ResultOverlay({
@@ -17,6 +19,7 @@ export function ResultOverlay({
   onNext,
   isLastQuestion,
   isLoadingNext = false,
+  nextLabel,
 }: ResultOverlayProps) {
   const [optA, optB] = options;
   const majority = selectedOption.percentage >= 50;
@@ -122,6 +125,8 @@ export function ResultOverlay({
                 <span className="w-4 h-4 border-2 border-gray-300 border-t-gray-950 rounded-full animate-spin" />
                 Loading more…
               </>
+            ) : nextLabel ? (
+              nextLabel
             ) : isLastQuestion ? (
               <>
                 All done <span>🎉</span>
