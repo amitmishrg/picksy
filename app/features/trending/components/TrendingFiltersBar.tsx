@@ -44,7 +44,7 @@ function Chip({
       type="button"
       onClick={onClick}
       className={[
-        "shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 border whitespace-nowrap cursor-pointer",
+        "shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ease-out border whitespace-nowrap cursor-pointer",
         active
           ? "bg-white text-gray-950 border-white"
           : "bg-white/8 text-white/55 border-white/10 hover:bg-white/14 hover:text-white/80",
@@ -61,7 +61,7 @@ export function TrendingFiltersBar({ filters, onChange }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2 px-4 pb-3">
+    <div className="flex flex-col gap-2">
       {/* Time window */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <span className="shrink-0 text-white/25 text-[11px] font-semibold uppercase tracking-wider w-16">

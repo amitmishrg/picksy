@@ -11,8 +11,16 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --animate-page-in: page-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-result-in: result-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-page-in:   page-in   0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Spring overshoot: slides past rest position slightly then settles */
+  --animate-result-in: result-in 0.55s cubic-bezier(0.34, 1.2,  0.64, 1) both;
+  /* Gentle fade + 8px upward drift — used for staggered content inside overlays */
+  --animate-fade-up:   fade-up   0.4s  cubic-bezier(0.16, 1, 0.3, 1)    both;
+  /* Punchy scale-in with spring overshoot — used for small badges/chips */
+  --animate-badge-in:  badge-in  0.4s  cubic-bezier(0.34, 1.6,  0.64, 1) both;
+
+  /* Custom xs breakpoint for 375px+ (iPhone standard) */
+  --breakpoint-xs: 375px;
 }
 
 @keyframes page-in {
@@ -27,14 +35,19 @@
 }
 
 @keyframes result-in {
-  from {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0%   { opacity: 0; transform: translateY(100%) scale(0.98); }
+  60%  { opacity: 1; }
+  100% { transform: translateY(0)    scale(1);    }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes badge-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1);   }
 }
 
 body {
@@ -61,4 +74,21 @@ button:disabled {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.10) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s ease-in-out infinite;
 }

@@ -67,7 +67,7 @@ export function FilterBar() {
               closeDropdowns();
             }}
             className={[
-              'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border whitespace-nowrap',
+              'shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ease-out border whitespace-nowrap',
               filters.category === cat.id
                 ? 'bg-white text-gray-950 border-transparent shadow-md'
                 : 'bg-white/8 text-white/60 border-white/10 hover:bg-white/12 hover:text-white/80',
@@ -85,7 +85,7 @@ export function FilterBar() {
             closeDropdowns();
           }}
           className={[
-            'shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border whitespace-nowrap',
+            'shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ease-out border whitespace-nowrap',
             expanded
               ? 'bg-white/15 text-white border-white/20'
               : 'bg-white/8 text-white/50 border-white/10 hover:bg-white/12 hover:text-white/70',
@@ -112,7 +112,7 @@ export function FilterBar() {
               setShowLocationMenu(false);
             }}
             className={[
-              'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border whitespace-nowrap',
+              'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ease-out border whitespace-nowrap',
               showDateMenu || filters.time !== 'all'
                 ? 'bg-white text-gray-950 border-transparent'
                 : 'bg-white/8 text-white/60 border-white/10 hover:bg-white/12',
@@ -155,7 +155,7 @@ export function FilterBar() {
               setShowDateMenu(false);
             }}
             className={[
-              'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border whitespace-nowrap',
+              'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ease-out border whitespace-nowrap',
               showLocationMenu || filters.location !== null
                 ? 'bg-white text-gray-950 border-transparent'
                 : 'bg-white/8 text-white/70 border-white/10 hover:bg-white/12',

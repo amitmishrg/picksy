@@ -35,7 +35,8 @@ export function OptionCard({
         flex: 'none',
         // Selected → fills everything; unselected → collapses to nothing
         width: !voted ? '50%' : isSelected ? '100%' : '0%',
-        transition: 'width 650ms cubic-bezier(0.4, 0, 0.2, 1)',
+        // Expo.Out — fast departure, smooth deceleration into final position
+        transition: 'width 680ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
       {/* Gradient background */}
@@ -46,24 +47,25 @@ export function OptionCard({
 
       {/* Main content */}
       <div
-        className={[
-          'pointer-events-none relative z-10 flex flex-col items-center gap-3 px-6',
-          'transition-transform duration-500',
-          voted && isSelected ? 'scale-105' : 'scale-100',
-        ].join(' ')}
+        className="pointer-events-none relative z-10 flex flex-col items-center gap-3 px-3 sm:px-6 w-full"
+        style={{
+          transform: voted && isSelected ? 'scale(1.05)' : 'scale(1)',
+          // Spring with slight overshoot for the victorious card
+          transition: 'transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1)',
+        }}
       >
-        <span className="text-white text-4xl sm:text-5xl md:text-6xl font-black drop-shadow-lg text-center leading-tight">
+        <span className="text-white text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black drop-shadow-lg text-center leading-tight wrap-break-word w-full">
           {option.optionText}
         </span>
 
         {!voted && (
-          <span className="text-white/60 text-sm font-medium">
+          <span className="text-white/60 text-xs sm:text-sm font-medium">
             {side === 'left' ? '← swipe or tap' : 'tap or swipe →'}
           </span>
         )}
 
         {voted && isSelected && (
-          <span className="text-white/90 text-xs font-bold uppercase tracking-widest bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
+          <span className="animate-badge-in text-white/90 text-xs font-bold uppercase tracking-widest bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
             ✓ Your pick
           </span>
         )}

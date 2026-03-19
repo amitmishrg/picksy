@@ -30,10 +30,7 @@ export function VotePage() {
     return (
       <Shell>
         <FilterBar />
-        <CenteredContent>
-          <div className="w-8 h-8 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
-          <p className="text-white/40 text-sm">Loading questions…</p>
-        </CenteredContent>
+        <VoteCardSkeleton />
       </Shell>
     );
   }
@@ -235,6 +232,52 @@ function VoteSession({
             <span className="ml-1.5 inline-block w-3 h-3 border border-white/20 border-t-white/50 rounded-full animate-spin align-middle" />
           )}
         </span>
+      </div>
+    </div>
+  );
+}
+
+// ── Vote card skeleton ────────────────────────────────────────────────────────
+
+function VoteCardSkeleton() {
+  return (
+    <div className="flex flex-col flex-1 overflow-hidden animate-pulse-subtle">
+      {/* Question header area */}
+      <div className="shrink-0 px-5 pt-4 pb-4">
+        {/* Category pill + location */}
+        <div className="flex items-center justify-center gap-2 mb-3">
+          <div className="skeleton h-5 w-16 rounded-full" />
+          <div className="skeleton h-4 w-3 rounded-full opacity-50" />
+          <div className="skeleton h-4 w-14 rounded-full" />
+        </div>
+        {/* Question text — two lines */}
+        <div className="flex flex-col items-center gap-2 mb-3">
+          <div className="skeleton h-6 w-4/5 rounded-lg" />
+          <div className="skeleton h-6 w-3/5 rounded-lg" />
+        </div>
+        {/* Share button */}
+        <div className="flex justify-center">
+          <div className="skeleton h-6 w-20 rounded-full" />
+        </div>
+      </div>
+
+      {/* Two option panels */}
+      <div className="flex flex-1 gap-px">
+        {/* Left option */}
+        <div className="flex-1 rounded-l-3xl overflow-hidden relative skeleton">
+          <div className="absolute inset-0 bg-violet-500/8" />
+        </div>
+        {/* Right option */}
+        <div className="flex-1 rounded-r-3xl overflow-hidden relative skeleton">
+          <div className="absolute inset-0 bg-pink-500/8" />
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="shrink-0 h-[56px] flex items-center justify-center gap-3">
+        <div className="skeleton h-3 w-5 rounded-full" />
+        <div className="skeleton h-3 w-32 rounded-full" />
+        <div className="skeleton h-3 w-5 rounded-full" />
       </div>
     </div>
   );

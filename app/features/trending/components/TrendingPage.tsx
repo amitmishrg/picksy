@@ -32,6 +32,42 @@ function filtersToParams(f: TrendingFilters): string {
   return p.toString();
 }
 
+// ── Trending card skeleton ────────────────────────────────────────────────────
+
+function TrendingCardSkeleton({ index }: { index: number }) {
+  // Vary line widths slightly so adjacent skeletons don't look identical
+  const widths = ['w-4/5', 'w-3/4', 'w-5/6', 'w-2/3', 'w-4/5', 'w-3/5'];
+  const widths2 = ['w-1/2', 'w-3/5', 'w-2/5', 'w-1/2', 'w-2/5', 'w-1/3'];
+  const metaWidths = ['w-24', 'w-20', 'w-28', 'w-24', 'w-20', 'w-24'];
+
+  return (
+    <div className="bg-white/5 border border-white/8 rounded-2xl overflow-hidden">
+      {/* Rank + question */}
+      <div className="px-4 pt-4 pb-3 flex items-start gap-3">
+        <div className="skeleton h-4 w-5 rounded shrink-0 mt-0.5" />
+        <div className="flex-1 flex flex-col gap-2">
+          <div className={`skeleton h-5 ${widths[index % widths.length]} rounded-md`} />
+          <div className={`skeleton h-5 ${widths2[index % widths2.length]} rounded-md`} />
+          <div className={`skeleton h-3 ${metaWidths[index % metaWidths.length]} rounded-md mt-0.5`} />
+        </div>
+      </div>
+
+      {/* Split bar */}
+      <div className="px-4 pb-3">
+        <div className="skeleton h-14 rounded-xl w-full" />
+      </div>
+
+      {/* Footer */}
+      <div className="px-4 pb-4 flex items-center gap-2">
+        <div className="skeleton h-3 w-3 rounded-full" />
+        <div className="skeleton h-3 w-28 rounded-md" />
+        <div className="skeleton h-3 w-1 rounded-full opacity-30" />
+        <div className="skeleton h-3 w-14 rounded-md" />
+      </div>
+    </div>
+  );
+}
+
 export function TrendingPage() {
   const searchParams = useSearchParams();
   const router       = useRouter();
@@ -87,9 +123,10 @@ export function TrendingPage() {
       {/* Scrollable list */}
       <div className="flex-1 overflow-y-auto px-4 pt-3 pb-4">
         {isLoading && (
-          <div className="flex flex-col items-center justify-center gap-3 h-64">
-            <div className="w-7 h-7 border-2 border-white/20 border-t-white/60 rounded-full animate-spin" />
-            <p className="text-white/30 text-sm">Loading trending…</p>
+          <div className="flex flex-col gap-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <TrendingCardSkeleton key={i} index={i} />
+            ))}
           </div>
         )}
 

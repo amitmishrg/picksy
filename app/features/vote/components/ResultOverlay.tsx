@@ -24,10 +24,10 @@ export function ResultOverlay({
   const [optA, optB] = options;
   const majority = selectedOption.percentage >= 50;
 
-  // Animate the split bar
+  // Animate the split bar — delay so it starts after the overlay is mostly visible
   const [splitWidth, setSplitWidth] = useState(50);
   useEffect(() => {
-    const t = setTimeout(() => setSplitWidth(optA.percentage), 80);
+    const t = setTimeout(() => setSplitWidth(optA.percentage), 280);
     return () => clearTimeout(t);
   }, [optA.percentage]);
 
@@ -39,8 +39,11 @@ export function ResultOverlay({
           <div className="w-8 h-[3px] bg-white/15 rounded-full" />
         </div>
 
-        {/* Header row */}
-        <div className="px-5 pt-2 pb-4 flex items-center justify-between">
+        {/* Header row — fades in slightly after overlay arrives */}
+        <div
+          className="px-5 pt-2 pb-4 flex items-center justify-between animate-fade-up"
+          style={{ animationDelay: '100ms' }}
+        >
           <div>
             <p className="text-white/40 text-[11px] font-semibold uppercase tracking-widest mb-0.5">
               Results
@@ -55,7 +58,7 @@ export function ResultOverlay({
                 </>
               ) : (
                 <>
-                  You're in the <span className="text-amber-400">minority</span>{' '}
+                  You&apos;re in the <span className="text-amber-400">minority</span>{' '}
                   — {selectedOption.percentage}% agree
                 </>
               )}
@@ -64,18 +67,27 @@ export function ResultOverlay({
           <span className="text-2xl">{majority ? '🤝' : '🔥'}</span>
         </div>
 
-        {/* Vote split bar */}
-        <div className="px-5 pb-4">
+        {/* Vote split bar — fades in a beat after the header */}
+        <div
+          className="px-5 pb-4 animate-fade-up"
+          style={{ animationDelay: '180ms' }}
+        >
           <div className="relative h-10 rounded-2xl overflow-hidden bg-black/20 border border-white/10">
             {/* Left fill */}
             <div
-              className={`absolute inset-y-0 left-0 bg-linear-to-r ${optA.gradient} opacity-80 transition-all duration-1200 ease-in-out`}
-              style={{ width: `${splitWidth}%` }}
+              className={`absolute inset-y-0 left-0 bg-linear-to-r ${optA.gradient} opacity-80`}
+              style={{
+                width: `${splitWidth}%`,
+                transition: 'width 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
             />
             {/* Right fill */}
             <div
-              className={`absolute inset-y-0 right-0 bg-linear-to-l ${optB.gradient} opacity-80 transition-all duration-1200 ease-in-out`}
-              style={{ width: `${100 - splitWidth}%` }}
+              className={`absolute inset-y-0 right-0 bg-linear-to-l ${optB.gradient} opacity-80`}
+              style={{
+                width: `${100 - splitWidth}%`,
+                transition: 'width 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
             />
 
             {/* Divider line */}
@@ -83,7 +95,7 @@ export function ResultOverlay({
               className="absolute top-0 bottom-0 w-px bg-[#0d0d14]/80 z-10"
               style={{
                 left: `${splitWidth}%`,
-                transition: 'left 1200ms ease-in-out',
+                transition: 'left 900ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             />
 
@@ -112,8 +124,11 @@ export function ResultOverlay({
           </div>
         </div>
 
-        {/* Next button */}
-        <div className="px-5 pb-7 pt-1">
+        {/* Next button — last to appear */}
+        <div
+          className="px-5 pb-7 pt-1 animate-fade-up"
+          style={{ animationDelay: '260ms' }}
+        >
           <button
             type="button"
             onClick={onNext}

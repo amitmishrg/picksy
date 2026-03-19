@@ -73,20 +73,20 @@ export function TrendingCard({ item, window = "6h" }: TrendingCardProps) {
           <div className="absolute inset-0 bg-black/20" />
 
           {/* Labels */}
-          <div className="absolute inset-0 flex items-center justify-between px-3 gap-2">
-            <div className="flex flex-col min-w-0">
+          <div className="absolute inset-0 flex items-center justify-between px-3 gap-3">
+            <div className="flex flex-col min-w-0 flex-1">
               <span className="text-white font-black text-sm tabular-nums drop-shadow">
                 {optA.percentage}%
               </span>
-              <span className="text-white/80 text-[11px] font-medium truncate max-w-[130px] drop-shadow">
+              <span className="text-white/80 text-[11px] font-medium truncate drop-shadow">
                 {optA.optionText}
               </span>
             </div>
-            <div className="flex flex-col items-end min-w-0">
+            <div className="flex flex-col items-end min-w-0 flex-1">
               <span className="text-white font-black text-sm tabular-nums drop-shadow">
                 {optB.percentage}%
               </span>
-              <span className="text-white/80 text-[11px] font-medium truncate max-w-[130px] text-right drop-shadow">
+              <span className="text-white/80 text-[11px] font-medium truncate text-right drop-shadow">
                 {optB.optionText}
               </span>
             </div>
