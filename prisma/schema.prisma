@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Question {
+  id        Int      @id @default(autoincrement())
+  text      String
+  category  String
+  location  String
+  createdAt DateTime @default(now())
+  options   Option[]
+  votes     Vote[]
+
+  @@index([category])
+  @@index([location])
+  @@index([createdAt])
+}
+
+model Option {
+  id         Int      @id @default(autoincrement())
+  text       String
+  gradient   String
+  question   Question @relation(fields: [questionId], references: [id])
+  questionId Int
+  votes      Vote[]
+
+  @@index([questionId])
+}
+
+model Vote {
+  id         Int      @id @default(autoincrement())
+  option     Option   @relation(fields: [optionId], references: [id])
+  optionId   Int
+  question   Question @relation(fields: [questionId], references: [id])
+  questionId Int
+  createdAt  DateTime @default(now())
+
+  @@index([questionId])
+  @@index([optionId])
+  @@index([createdAt])
+}

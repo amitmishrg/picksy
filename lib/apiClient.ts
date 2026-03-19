@@ -1,0 +1,35 @@
+import type { ApiQuestion, FilterState, VoteResponse } from "@/app/types";
+
+export type FetchQuestionsParams = Partial<FilterState> & {
+  skip?: number;
+  take?: number;
+};
+
+export async function fetchQuestions(
+  params: FetchQuestionsParams = {}
+): Promise<ApiQuestion[]> {
+  const sp = new URLSearchParams();
+  if (params.category) sp.set("category", params.category);
+  if (params.location) sp.set("location", params.location);
+  if (params.time && params.time !== "all") sp.set("time", params.time);
+  if (params.type && params.type !== "latest") sp.set("type", params.type);
+  if (params.skip !== undefined) sp.set("skip", String(params.skip));
+  if (params.take !== undefined) sp.set("take", String(params.take));
+
+  const res = await fetch(`/api/questions?${sp}`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to fetch questions");
+  return res.json();
+}
+
+export async function postVote(
+  questionId: number,
+  optionId: number
+): Promise<VoteResponse> {
+  const res = await fetch("/api/vote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ questionId, optionId }),
+  });
+  if (!res.ok) throw new Error("Failed to record vote");
+  return res.json();
+}
